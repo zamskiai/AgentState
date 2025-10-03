@@ -1,0 +1,22 @@
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+coverage/
+.turbo/
+.agentstate/
+
+# Docker
+docker-compose.override.yml
+
+# AgentState
+.agentstate/embeddings.db
+
+# Internal documentation and scripts
+notpublic/
+*.cast

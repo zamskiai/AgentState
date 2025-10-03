@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  # AgentState CLI - Interactive mode
+  agentstate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: agentstate:latest
+    container_name: agentstate-cli
+    volumes:
+      # Mount current directory as workspace
+      - ./:/workspace
+      # Persist embeddings database
+      - agentstate-data:/workspace/.agentstate
+    environment:
+      # Pass through API key from host
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    stdin_open: true
+    tty: true
+    entrypoint: ["/bin/sh"]
+    working_dir: /workspace
+
+  # AgentState CLI - Development with hot reload
+  agentstate-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    image: agentstate:dev
+    container_name: agentstate-dev
+    volumes:
+      - ./packages:/app/packages
+      - ./examples:/app/examples
+      - ./templates:/app/templates
+      - /app/node_modules
+      - /app/packages/schema/node_modules
+      - /app/packages/core/node_modules
+      - /app/packages/cli/node_modules
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    command: pnpm dev
+    stdin_open: true
+    tty: true
+
+volumes:
+  agentstate-data:
+    driver: local
